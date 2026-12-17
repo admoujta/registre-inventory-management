@@ -1,21 +1,21 @@
 <div align="center">
 
-<img src="docs/assets/registre-banner.svg" alt="REGISTRE — Inventory & Supply Management" width="100%">
+<img src="docs/assets/registre-logo.svg" alt="Registre logo" width="120" />
 
-<br>
+# REGISTRE
 
-**📦 Inventory control · 🔄 Stock movements · 📊 Business insights**
+**Inventory, supply and stock operations — in one workspace.**
 
-[![Java](https://img.shields.io/badge/Java-23-0C3023?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Maven](https://img.shields.io/badge/Maven-Build-175C3B?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![Status](https://img.shields.io/badge/Status-In%20development-00843D?style=for-the-badge)](#roadmap)
+A desktop software engineering project built with **Java**, **JavaFX**, **JDBC** and **MySQL**.
 
-![JavaFX](https://img.shields.io/badge/JavaFX-Planned-334155?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-Planned-334155?style=flat-square&logo=mysql&logoColor=white)
-![JDBC](https://img.shields.io/badge/JDBC-Planned-334155?style=flat-square)
-![Branch](https://img.shields.io/badge/branch-main-00843D?style=flat-square&logo=git&logoColor=white)
+![Java](https://img.shields.io/badge/Java-23-444444?style=flat-square&logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build-555555?style=flat-square&logo=apachemaven&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-Planned-666666?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-Planned-555555?style=flat-square&logo=mysql&logoColor=white)
+![JDBC](https://img.shields.io/badge/JDBC-Planned-666666?style=flat-square)
+![Status](https://img.shields.io/badge/Status-In_development-444444?style=flat-square)
 
-[Overview](#overview) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Installation](#installation) &nbsp;·&nbsp; [Roadmap](#roadmap)
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Data model](#data-model) · [Quick start](#installation) · [Roadmap](#roadmap)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 <a name="overview"></a>
 
-## 🌿 Overview
+## 📖 Overview
 
 REGISTRE is an academic desktop application designed to simplify inventory management for small businesses. It brings product records, supplier information and stock operations into a single system, with an emphasis on reliable data, traceability and maintainable code.
 
@@ -69,7 +69,7 @@ flowchart TD
     D <--> B[("MySQL")]
     M["Domain models"] -.-> S
     M -.-> D
-    classDef layer fill:#E8F3EC,stroke:#00843D,color:#202B25
+    classDef layer fill:#F1F2F3,stroke:#6B7280,color:#25282D
     class V,C,S,D,B,M layer
 ```
 
@@ -129,7 +129,8 @@ registre-inventory-management/
 │               └── Main.java
 ├── docs/
 │   └── assets/
-│       └── registre-banner.svg
+│       ├── registre-banner.svg
+│       └── registre-logo.svg
 ├── .gitignore
 ├── pom.xml
 └── README.md
@@ -177,7 +178,7 @@ At this stage, the entry point contains only the initial Java sample. Database s
 
 **Development milestones · 2 of 8 completed**
 
-![Roadmap progress](https://img.shields.io/badge/Progress-25%25-00843D?style=for-the-badge)
+![Roadmap progress](https://img.shields.io/badge/Progress-25%25-555555?style=flat-square)
 
 </div>
 
@@ -202,7 +203,7 @@ Development takes place on the `main` branch with incremental, focused commits. 
 
 **REGISTRE.** — Designed with clarity. Built layer by layer.
 
-[![GitHub](https://img.shields.io/badge/Developed%20by-Adam-102A23?style=for-the-badge&logo=github)](https://github.com/admoujta)
+[![GitHub](https://img.shields.io/badge/Developed%20by-Adam-333333?style=flat-square&logo=github)](https://github.com/admoujta)
 
 <sub>EMSI · Advanced Java Programming · 2026–2027</sub>
 
