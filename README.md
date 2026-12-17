@@ -6,14 +6,14 @@
 
 **Inventory, supply and stock operations — in one workspace.**
 
-A desktop software engineering project built with **Java**, **JavaFX**, **JDBC** and **MySQL**.
+A desktop software engineering project using **Java**, with **JavaFX**, **JDBC** and **MySQL** as the planned application stack.
 
-![Java](https://img.shields.io/badge/Java-23-444444?style=flat-square&logo=openjdk&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-Build-555555?style=flat-square&logo=apachemaven&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-Planned-666666?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-Planned-555555?style=flat-square&logo=mysql&logoColor=white)
-![JDBC](https://img.shields.io/badge/JDBC-Planned-666666?style=flat-square)
-![Status](https://img.shields.io/badge/Status-In_development-444444?style=flat-square)
+![Java](https://img.shields.io/badge/Java-23-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-Planned-2563EB?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-Planned-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JDBC](https://img.shields.io/badge/JDBC-Planned-475569?style=flat-square)
+![Status](https://img.shields.io/badge/Status-In_development-00843D?style=flat-square)
 
 [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Data model](#data-model) · [Quick start](#installation) · [Roadmap](#roadmap)
 
@@ -69,8 +69,12 @@ flowchart TD
     D <--> B[("MySQL")]
     M["Domain models"] -.-> S
     M -.-> D
-    classDef layer fill:#F1F2F3,stroke:#6B7280,color:#25282D
-    class V,C,S,D,B,M layer
+    classDef interface fill:#F1F5F9,stroke:#64748B,color:#1E293B
+    classDef business fill:#E8F5ED,stroke:#00843D,color:#17472C
+    classDef persistence fill:#EFF6FF,stroke:#4479A1,color:#1E3A5F
+    class V,C interface
+    class S,M business
+    class D,B persistence
 ```
 
 | Layer | Responsibility |
@@ -178,7 +182,7 @@ At this stage, the entry point contains only the initial Java sample. Database s
 
 **Development milestones · 2 of 8 completed**
 
-![Roadmap progress](https://img.shields.io/badge/Progress-25%25-555555?style=flat-square)
+![Roadmap progress](https://img.shields.io/badge/Progress-25%25-00843D?style=flat-square)
 
 </div>
 
