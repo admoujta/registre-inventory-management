@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.registre.controllers.DashboardController"
+      spacing="25">
+
+    <padding>
+        <Insets top="30" bottom="30"
+                left="30" right="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+
+        <Label text="Tableau de bord"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Actualiser"
+                onAction="#actualiser"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <TilePane hgap="20"
+              vgap="20"
+              prefColumns="3">
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Total des produits"/>
+            <Label fx:id="totalProduitsLabel" text="—"/>
+        </VBox>
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Total des catégories"/>
+            <Label fx:id="totalCategoriesLabel" text="—"/>
+        </VBox>
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Total des fournisseurs"/>
+            <Label fx:id="totalFournisseursLabel" text="—"/>
+        </VBox>
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Produits en stock faible"/>
+            <Label fx:id="stockFaibleLabel" text="—"/>
+        </VBox>
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Total des mouvements"/>
+            <Label fx:id="totalMouvementsLabel" text="—"/>
+        </VBox>
+
+        <VBox spacing="15" prefWidth="220" prefHeight="110">
+            <Label text="Quantité totale en stock"/>
+            <Label fx:id="totalQuantiteLabel" text="—"/>
+        </VBox>
+
+    </TilePane>
+
+    <Separator/>
+
+    <Label text="Bienvenue dans votre espace de gestion."/>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+</VBox>

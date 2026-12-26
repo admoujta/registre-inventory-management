@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.registre.controllers.LoginController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="550">
+
+    <padding>
+        <Insets top="30" bottom="30"
+                left="30" right="30"/>
+    </padding>
+
+    <Label text="REGISTRE - Inventory Management"/>
+
+    <Label text="Connexion"/>
+
+    <VBox spacing="15" maxWidth="350">
+
+        <Label text="Adresse email"/>
+
+        <TextField fx:id="emailField"
+                   promptText="Votre email"/>
+
+        <Label text="Mot de passe"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Votre mot de passe"/>
+
+        <Button text="Se connecter"
+                onAction="#handleLogin"
+                defaultButton="true"
+                maxWidth="Infinity"/>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"/>
+
+    </VBox>
+
+</VBox>
