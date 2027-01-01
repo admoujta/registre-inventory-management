@@ -1,159 +1,128 @@
 <div align="center">
 
-<img src="docs/assets/registre-logo.svg" alt="Registre logo" width="120" />
+<img src="docs/assets/registre-logo.svg" width="100" alt="REGISTRE logo" />
 
 # REGISTRE
 
-**Inventory, supply and stock operations — in one workspace.**
+### Inventory & Supply Management
 
-A desktop software engineering project using **Java**, with **JavaFX**, **JDBC** and **MySQL** as the planned application stack.
+**Votre inventaire, en un coup d’œil.**
 
-![Java](https://img.shields.io/badge/Java-23-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-Planned-2563EB?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-Planned-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![JDBC](https://img.shields.io/badge/JDBC-Planned-475569?style=flat-square)
-![Status](https://img.shields.io/badge/Status-In_development-00843D?style=flat-square)
+[![Java](https://img.shields.io/badge/Java-23-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+![JavaFX](https://img.shields.io/badge/JavaFX-23.0.2-334155?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![JDBC](https://img.shields.io/badge/JDBC-Persistence-00843D?style=for-the-badge)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-Tests-25A162?style=for-the-badge&logo=junit5&logoColor=white)
 
-[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Data model](#data-model) · [Quick start](#installation) · [Roadmap](#roadmap)
+[Overview](#overview) · [Interface](#interface) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) · [Demo](#demo) · [Tests](#tests)
 
 </div>
 
 ---
 
-<a name="overview"></a>
+## Overview
 
-## 📖 Overview
-
-REGISTRE is an academic desktop application designed to simplify inventory management for small businesses. It brings product records, supplier information and stock operations into a single system, with an emphasis on reliable data, traceability and maintainable code.
-
-The project is developed incrementally as part of the **Advanced Java Programming** module at the École Marocaine des Sciences de l'Ingénieur (EMSI).
+REGISTRE is a native desktop application for inventory and supply management. Built for the Advanced Java Programming module at EMSI, it brings products, categories, suppliers and traceable stock operations into a single workspace.
 
 > [!NOTE]
-> **Current phase — Project initialization.** The Maven project has been initialized. The business model, persistence layer and graphical interface are planned; they are not yet implemented.
+> This documentation describes the completed local demonstration build, reported on January 1, 2027. The application sources must be published together with this README to reproduce that build.
 
-<a name="features"></a>
+## Interface
 
-## 📦 Functional scope
+<div align="center">
+  <img src="docs/screenshots/login.webp" width="100%" alt="REGISTRE login screen — actual application screenshot" />
+  <sub>Sign-in screen · Graphite, white and emerald visual identity</sub>
+</div>
 
-| Module | Planned capabilities |
+The final local build includes:
+
+- Collapsible sidebar and expandable module groups.
+- Native JavaFX light and dark themes.
+- Animated dashboard indicators and charts with 7-, 30- and 90-day periods.
+- Consistent forms, tables, vector icons, transitions and notifications.
+- Responsive window layout and background loading of database operations.
+
+## Features
+
+| Module | Capabilities |
 | :--- | :--- |
-| 📦 **Products** | Create, update, delete, list and search products |
-| 🗂️ **Categories** | Organize products into categories |
-| 🚚 **Suppliers** | Maintain supplier records and contact details |
-| 🔄 **Stock movements** | Register incoming and outgoing stock |
-| 🕒 **History** | Track movements by product and user |
-| 📊 **Alerts & dashboard** | Identify low stock, shortages and inventory value |
-| 🔐 **User management** | Authenticate users and distinguish administrator and manager roles |
+| 📊 Dashboard | Inventory value in MAD, stock indicators, charts and recent movements |
+| 📦 Products | Create, edit, delete, search and filter product records |
+| 🗂️ Categories | Organize the product catalog |
+| 🚚 Suppliers | Maintain supplier records and contact details |
+| 🔄 Stock movements | Register incoming and outgoing quantities atomically |
+| 🕒 History | Browse and filter traceable stock operations |
+| ⚠️ Alerts | Identify low-stock and out-of-stock products |
+| 🔐 Users | Manage accounts, roles, activation and sign-in |
 
-### 🛡️ Business rules
+### Role-based access
 
-- Every product has a unique reference, a category and a supplier.
-- Prices must be strictly positive; stock quantities and alert thresholds cannot be negative.
-- New products start with zero stock. Incoming and outgoing movements update their quantities.
-- Outgoing movements cannot exceed the available stock.
-- Stock updates and movement records must be saved atomically in a database transaction.
-- Passwords must be stored as secure salted hashes, never as plaintext.
+| Capability | ADMIN | GESTIONNAIRE |
+| :--- | :---: | :---: |
+| Dashboard, history and alerts | ✓ | ✓ |
+| Browse and search products | ✓ | ✓ |
+| Manage suppliers | ✓ | ✓ |
+| Register stock movements | ✓ | ✓ |
+| Manage products and categories | ✓ | — |
+| Manage users and permissions | ✓ | — |
 
-<a name="architecture"></a>
+### Business rules
 
-## 🏗️ Architecture
+- Unique product references and account email addresses.
+- Positive prices, non-negative quantities and alert thresholds.
+- Every product starts with zero stock. Stock changes through recorded movements.
+- Outgoing quantities cannot exceed available stock.
+- Stock updates and movement records are committed in one JDBC transaction.
+- Referenced entities cannot be deleted; recorded movements remain traceable.
+- Passwords use salted PBKDF2 hashes. Permissions are enforced at the service layer.
 
-REGISTRE follows a layered MVC architecture. Each layer has a clearly defined responsibility, allowing persistence and business rules to be tested independently of the user interface.
+## Architecture
 
 ```mermaid
 flowchart TD
-    V["View · JavaFX / FXML"] <--> C["Controller"]
-    C <--> S["Service · Business logic"]
-    S <--> D["DAO · JDBC"]
-    D <--> B[("MySQL")]
+    V["JavaFX · FXML · CSS"] --> C["Controllers"]
+    C --> S["Services · Business rules"]
+    S --> D["DAO · JDBC"]
+    D --> DB[("MySQL")]
     M["Domain models"] -.-> S
     M -.-> D
-    classDef interface fill:#F1F5F9,stroke:#64748B,color:#1E293B
-    classDef business fill:#E8F5ED,stroke:#00843D,color:#17472C
-    classDef persistence fill:#EFF6FF,stroke:#4479A1,color:#1E3A5F
-    class V,C interface
-    class S,M business
-    class D,B persistence
+    classDef ui fill:#F1F5F9,stroke:#64748B,color:#1E293B
+    classDef core fill:#E8F5ED,stroke:#00843D,color:#17472C
+    class V,C ui
+    class S,D,M core
 ```
 
 | Layer | Responsibility |
 | :--- | :--- |
-| Models | Represent domain entities |
-| DAO | Execute parameterized SQL and map database records |
-| Services | Validate input, enforce business rules and coordinate operations |
-| Controllers | Handle user actions and call services |
-| Views | Present forms, tables and navigation |
+| Models and enums | Domain entities and strongly typed roles and movements |
+| DAO | SQL queries, prepared statements, mapping and transactions |
+| Services | Validation, authorization, coordination and business rules |
+| Controllers | JavaFX events, navigation and interaction |
+| Views | FXML layouts, styles and user feedback |
+| Utils | Database configuration, sessions, password hashing and initialization |
 
-The controller never accesses the database or DAO directly.
-
-<a name="stack"></a>
-
-## 🛠️ Technology stack
-
-| Technology | Purpose | Status |
-| :--- | :--- | :--- |
-| Java 23 | Object-oriented programming | Configured |
-| Maven | Build and dependency management | Configured |
-| IntelliJ IDEA | Development environment | In use |
-| JavaFX / FXML | Desktop user interface | Planned |
-| Scene Builder | Interface design | Planned |
-| MySQL | Relational persistence | Planned |
-| JDBC | Database access | Planned |
-| PlantUML | UML and database design | Design prepared |
-
-<a name="data-model"></a>
-
-## 🗄️ Data model
-
-The initial relational design contains five core entities.
+### Data model
 
 ```mermaid
 erDiagram
-    CATEGORIE ||--o{ PRODUIT : classifies
-    FOURNISSEUR ||--o{ PRODUIT : supplies
-    PRODUIT ||--o{ MOUVEMENT_STOCK : records
-    UTILISATEUR ||--o{ MOUVEMENT_STOCK : performs
+    CATEGORIES ||--o{ PRODUITS : classifies
+    FOURNISSEURS ||--o{ PRODUITS : supplies
+    PRODUITS ||--o{ MOUVEMENTS_STOCK : records
+    UTILISATEURS ||--o{ MOUVEMENTS_STOCK : performs
 ```
 
-The two domain enumerations are `Role` (ADMIN, GESTIONNAIRE) and `TypeMouvement` (ENTREE, SORTIE). Prices will use decimal values to preserve monetary precision.
+Monetary values use `BigDecimal`; stock movements are represented by `ENTREE` and `SORTIE`.
 
-<a name="structure"></a>
+## Getting started
 
-## 📁 Project structure
+### Requirements
 
-Current repository:
-
-```text
-registre-inventory-management/
-├── src/
-│   └── main/
-│       └── java/
-│           └── jdbcfirstclass/
-│               └── Main.java
-├── docs/
-│   └── assets/
-│       ├── registre-banner.svg
-│       └── registre-logo.svg
-├── .gitignore
-├── pom.xml
-└── README.md
-```
-
-The `models`, `dao`, `services`, `controllers`, `exceptions` and `utils` packages, as well as FXML resources and tests, will be introduced during development.
-
-<a name="installation"></a>
-
-## 🚀 Getting started
-
-### 01 — Prerequisites
-
-- JDK 23 (matching the current Maven configuration)
+- JDK 23
 - Maven
+- MySQL
 - Git
-- IntelliJ IDEA (recommended)
-
-### 02 — Clone and compile
+- IntelliJ IDEA recommended
 
 ```bash
 git clone https://github.com/admoujta/registre-inventory-management.git
@@ -161,54 +130,118 @@ cd registre-inventory-management
 mvn clean compile
 ```
 
-Open the root directory or `pom.xml` in IntelliJ IDEA, select JDK 23, and run `jdbcfirstclass.Main`.
+For a standard local installation, provision a MySQL database and a dedicated account with access to it. Import the schema after creating the database under the expected name.
 
-At this stage, the entry point contains only the initial Java sample. Database setup and JavaFX launch instructions will be added once those layers are available.
+```bash
+mysql -u registre_user -p registre_db < database/schema.sql
+cp database/db.properties.example database/db.properties
+```
 
-<a name="roadmap"></a>
+Set your local connection details in `database/db.properties`:
 
-## 🗺️ Development roadmap
+```properties
+db.url=jdbc:mysql://localhost:3306/registre_db
+db.username=registre_user
+db.password=YOUR_LOCAL_PASSWORD
+```
 
-- [x] Project requirements and UML design
-- [x] Git repository and Maven initialization
-- [ ] MySQL schema and domain models
-- [ ] JDBC connection and DAO implementation
-- [ ] Business services and custom exceptions
-- [ ] JavaFX views and controllers
-- [ ] Integration tests and final validation
-- [ ] Installation and user documentation
+Use the project's administrator initialization procedure before signing in to a fresh database. Launch from the project root:
 
-<div align="center">
+```bash
+mvn javafx:run
+```
 
-**Development milestones · 2 of 8 completed**
+Never commit real database passwords or local database files.
 
-![Roadmap progress](https://img.shields.io/badge/Progress-25%25-00843D?style=flat-square)
+## Demo
 
-</div>
+The local demo build contains a separate database, `registre_demo_db`, and two demo roles. Its deterministic seed is designed to be rerunnable without duplicates.
 
-Development takes place on the `main` branch with incremental, focused commits. Database credentials and local secrets must not be committed.
+| Demo dataset | Value |
+| :--- | ---: |
+| Accounts | 2 |
+| Categories | 8 |
+| Suppliers | 10 |
+| Products | 50 |
+| Stock movements | 150 |
+| Units in stock | 737 |
+| Low-stock products | 5 |
+| Out-of-stock products | 3 |
+| Inventory value | 258,864.80 MAD |
 
-<a name="academic"></a>
+Once the final code and demo scripts are present, follow their local setup requirements, then run:
 
-## 🎓 Academic context
+```bash
+bash scripts/demo.sh init
+bash scripts/demo.sh verify
+bash scripts/demo.sh run
+```
+
+| Demo role | Email |
+| :--- | :--- |
+| Administrator | admin@register.com |
+| Stock manager | gestionnaire@register.com |
+
+Use the demo credentials configured during initialization; never reuse them in a real installation.
+
+## Tests
+
+```bash
+mvn clean test
+```
+
+The completed local build reported **18 tests passed**, with zero failures, errors or skipped tests. Checks covered authentication, permissions, stock transactions, rollback, demo data integrity, FXML loading and navigation. A JavaFX unnamed-module warning was reported during testing; it did not fail the tests. These results are local, not a remote CI badge. Re-run the suite after publishing the final sources.
+
+## Project structure
+
+```text
+registre-inventory-management/
+├── database/
+│   ├── schema.sql
+│   └── db.properties.example
+├── docs/
+│   ├── assets/
+│   ├── screenshots/
+│   └── uml/
+├── scripts/
+│   └── demo.sh
+├── src/
+│   ├── main/
+│   │   ├── java/com/registre/
+│   │   │   ├── Main.java
+│   │   │   ├── controllers/
+│   │   │   ├── dao/
+│   │   │   ├── enums/
+│   │   │   ├── exceptions/
+│   │   │   ├── models/
+│   │   │   ├── services/
+│   │   │   └── utils/
+│   │   └── resources/
+│   │       ├── css/
+│   │       ├── images/
+│   │       └── views/
+│   └── test/java/com/registre/
+├── pom.xml
+└── README.md
+```
+
+## Academic context
 
 | | |
 | :--- | :--- |
-| Institution | École Marocaine des Sciences de l'Ingénieur — EMSI |
+| Institution | École Marocaine des Sciences de l'Ingénieur (EMSI) |
 | Program | Computer Engineering & Networks — 4IIR |
 | Module | Advanced Java Programming |
 | Supervisor | Pr. Badr Hirchoua |
 | Academic year | 2026–2027 |
-| Developer | [Adam](https://github.com/admoujta) |
+| Authors | [Moujtahid Adam](https://github.com/admoujta) · Aymen Lamloum |
 
 ---
 
 <div align="center">
 
-**REGISTRE.** — Designed with clarity. Built layer by layer.
+**REGISTRE** — Designed for clarity. Built for traceability.
 
-[![GitHub](https://img.shields.io/badge/Developed%20by-Adam-333333?style=flat-square&logo=github)](https://github.com/admoujta)
-
-<sub>EMSI · Advanced Java Programming · 2026–2027</sub>
+<sub>Native JavaFX desktop application · Academic software engineering project</sub>
 
 </div>
