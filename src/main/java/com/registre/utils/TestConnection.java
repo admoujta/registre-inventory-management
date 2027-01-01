@@ -13,7 +13,7 @@ public class TestConnection {
 
         } catch (SQLException e) {
 
-            System.out.println(e.getMessage());
+            System.err.println("Connexion impossible. Vérifiez la configuration JDBC.");
 
         }
     }

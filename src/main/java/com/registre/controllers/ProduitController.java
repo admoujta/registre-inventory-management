@@ -4,25 +4,22 @@ import com.registre.models.*;
 import com.registre.services.*;
 import com.registre.services.impl.*;
 import com.registre.utils.SessionManager;
+import java.util.List;
 
 import javafx.fxml.FXML;
-import javafx.collections.FXCollections;
 import javafx.scene.control.*;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.util.StringConverter;
 
 import java.math.BigDecimal;
-import java.util.Locale;
 
-public class ProduitController {
+public class ProduitController extends FicheController<Produit> {
 
     @FXML private TableView<Produit> produitTable;
 
     @FXML private TableColumn<Produit, String> referenceColumn;
     @FXML private TableColumn<Produit, String> nomColumn;
-    @FXML private TableColumn<Produit, String> prixColumn;
-    @FXML private TableColumn<Produit, String> quantiteColumn;
-    @FXML private TableColumn<Produit, String> seuilColumn;
+    @FXML private TableColumn<Produit, BigDecimal> prixColumn;
+    @FXML private TableColumn<Produit, Integer> quantiteColumn;
+    @FXML private TableColumn<Produit, Integer> seuilColumn;
     @FXML private TableColumn<Produit, String> categorieColumn;
     @FXML private TableColumn<Produit, String> fournisseurColumn;
 
@@ -30,13 +27,10 @@ public class ProduitController {
     @FXML private TextField nomField;
     @FXML private TextField prixField;
     @FXML private TextField seuilField;
-    @FXML private TextField rechercheField;
 
     @FXML private ComboBox<Categorie> categorieCombo;
     @FXML private ComboBox<Fournisseur> fournisseurCombo;
 
-    @FXML private Button supprimerButton;
-    @FXML private Label messageLabel;
 
     private final ProduitService produitService =
             new ProduitServiceImpl();
@@ -52,228 +46,115 @@ public class ProduitController {
     @FXML
     public void initialize() {
 
-        referenceColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getReference()));
+        verifierAcces(false);
+        preparer(produitTable);
+        VueUtils.colonne(referenceColumn, Produit::getReference);
+        VueUtils.colonne(nomColumn, Produit::getNom);
+        VueUtils.colonne(prixColumn, Produit::getPrix);
+        VueUtils.colonne(quantiteColumn, Produit::getQuantite);
+        VueUtils.colonne(seuilColumn, Produit::getSeuilAlerte);
+        VueUtils.colonne(categorieColumn, p -> p.getCategorie().getNom());
+        VueUtils.colonne(fournisseurColumn, p -> p.getFournisseur().getNom());
 
-        nomColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getNom()));
+        VueUtils.visible(ficheButton, SessionManager.isAdmin());
+        VueUtils.visible(formulaire, SessionManager.isAdmin());
+        if (!SessionManager.isAdmin()) {
+            actualiser();
+            return;
+        }
 
-        prixColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getPrix().toPlainString()));
-
-        quantiteColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        String.valueOf(c.getValue().getQuantite())));
-
-        seuilColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        String.valueOf(c.getValue().getSeuilAlerte())));
-
-        categorieColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getCategorie().getNom()));
-
-        fournisseurColumn.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getFournisseur().getNom()));
-
-        categorieCombo.setConverter(new StringConverter<Categorie>() {
-
-            @Override
-            public String toString(Categorie categorie) {
-                return categorie == null ? "" : categorie.getNom();
-            }
-
-            @Override
-            public Categorie fromString(String value) {
-                return null;
-            }
-        });
-
-        fournisseurCombo.setConverter(new StringConverter<Fournisseur>() {
-
-            @Override
-            public String toString(Fournisseur fournisseur) {
-                return fournisseur == null ? "" : fournisseur.getNom();
-            }
-
-            @Override
-            public Fournisseur fromString(String value) {
-                return null;
-            }
-        });
-
-        supprimerButton.setVisible(SessionManager.isAdmin());
-        supprimerButton.setManaged(SessionManager.isAdmin());
-
+        VueUtils.libelle(categorieCombo, Categorie::getNom);
+        VueUtils.libelle(fournisseurCombo, Fournisseur::getNom);
         produitTable.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((obs, ancien, nouveau) -> {
+                    produitSelectionne = nouveau;
                     if (nouveau != null) {
                         selectionnerProduit(nouveau);
                     }
                 });
 
-        try {
-            categorieCombo.setItems(
-                    FXCollections.observableArrayList(
-                            categorieService.findAll()));
-
-            fournisseurCombo.setItems(
-                    FXCollections.observableArrayList(
-                            fournisseurService.findAll()));
-
-            actualiser();
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
-        }
+        actualiser();
     }
+
+    private record Catalogue(List<Produit> produits, List<Categorie> categories,
+                             List<Fournisseur> fournisseurs) {}
 
     @FXML
     private void actualiser() {
+        boolean admin = SessionManager.isAdmin();
+        charger(() -> new Catalogue(produitService.findAll(),
+                admin ? categorieService.findAll() : List.of(),
+                admin ? fournisseurService.findAll() : List.of()), catalogue -> {
+            categorieCombo.getItems().setAll(catalogue.categories());
+            fournisseurCombo.getItems().setAll(catalogue.fournisseurs());
+            afficher(catalogue.produits());
+        });
+    }
 
+    @Override
+    protected boolean correspond(Produit produit) {
+        return VueUtils.correspond(rechercheField, produit.getNom(), produit.getReference(),
+                produit.getCategorie().getNom(), produit.getFournisseur().getNom());
+    }
+
+    private Produit lireProduit() {
         try {
-            produitTable.setItems(
-                    FXCollections.observableArrayList(
-                            produitService.findAll()));
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
+            return new Produit(
+                    referenceField.getText(),
+                    nomField.getText(),
+                    new BigDecimal(prixField.getText().trim().replace(',', '.')),
+                    Integer.parseInt(seuilField.getText().trim()),
+                    categorieCombo.getValue(),
+                    fournisseurCombo.getValue()
+            );
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Prix ou seuil invalide.");
         }
+    }
+
+    private int idSelectionne() {
+        if (produitSelectionne == null) {
+            throw new IllegalArgumentException("Sélectionnez un produit.");
+        }
+        return produitSelectionne.getId();
     }
 
     @FXML
     private void ajouter() {
-
-        try {
-            Produit produit = new Produit(
-                    referenceField.getText(),
-                    nomField.getText(),
-                    new BigDecimal(prixField.getText().trim()),
-                    Integer.parseInt(seuilField.getText().trim()),
-                    categorieCombo.getValue(),
-                    fournisseurCombo.getValue()
-            );
-
-            produitService.ajouter(produit);
-
-            viderFormulaire();
-            actualiser();
-
-            messageLabel.setText("Produit ajoute avec succes");
-
-        } catch (NumberFormatException e) {
-            messageLabel.setText("Prix ou seuil invalide");
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
-        }
+        valider(() -> {
+            verifierAcces(true);
+            Produit produit = lireProduit();
+            enregistrer(() -> produitService.ajouter(produit), () -> {
+                rechercheField.clear();
+                actualiser();
+            }, "Produit ajouté.");
+        });
     }
 
     @FXML
     private void modifier() {
-
-        if (produitSelectionne == null) {
-            messageLabel.setText("Selectionnez un produit");
-            return;
-        }
-
-        try {
-            Produit produit = new Produit(
-                    produitSelectionne.getId(),
-                    referenceField.getText(),
-                    nomField.getText(),
-                    new BigDecimal(prixField.getText().trim()),
-                    produitSelectionne.getQuantite(),
-                    Integer.parseInt(seuilField.getText().trim()),
-                    categorieCombo.getValue(),
-                    fournisseurCombo.getValue()
-            );
-
-            produitService.modifier(produit);
-
-            viderFormulaire();
-            actualiser();
-
-            messageLabel.setText("Produit modifie avec succes");
-
-        } catch (NumberFormatException e) {
-            messageLabel.setText("Prix ou seuil invalide");
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
-        }
+        valider(() -> {
+            verifierAcces(true);
+            int id = idSelectionne();
+            Produit produit = lireProduit();
+            produit.setId(id);
+            enregistrer(() -> produitService.modifier(produit), this::actualiser, "Produit modifié.");
+        });
     }
 
     @FXML
     private void supprimer() {
-
-        if (produitSelectionne == null) {
-            messageLabel.setText("Selectionnez un produit");
-            return;
-        }
-
-        Alert confirmation =
-                new Alert(Alert.AlertType.CONFIRMATION);
-
-        confirmation.setTitle("Confirmation");
-        confirmation.setHeaderText("Supprimer le produit ?");
-        confirmation.setContentText(
-                produitSelectionne.getNom());
-
-        if (confirmation.showAndWait()
-                .orElse(ButtonType.CANCEL) != ButtonType.OK) {
-            return;
-        }
-
-        try {
-            produitService.supprimer(produitSelectionne.getId());
-
-            viderFormulaire();
-            actualiser();
-
-            messageLabel.setText("Produit supprime avec succes");
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
-        }
-    }
-
-    @FXML
-    private void rechercher() {
-
-        try {
-            String recherche = rechercheField.getText()
-                    .trim().toLowerCase(Locale.ROOT);
-
-            var resultats = produitService.findAll()
-                    .stream()
-                    .filter(p ->
-                            p.getNom().toLowerCase(Locale.ROOT)
-                                    .contains(recherche)
-                                    ||
-                                    p.getReference().toLowerCase(Locale.ROOT)
-                                            .contains(recherche))
-                    .toList();
-
-            produitTable.setItems(
-                    FXCollections.observableArrayList(resultats));
-
-            viderFormulaire();
-
-        } catch (Exception e) {
-            messageLabel.setText(e.getMessage());
-        }
+        valider(() -> {
+            verifierAcces(true);
+            int id = idSelectionne();
+            if (VueUtils.confirmer(page, "Supprimer « " + produitSelectionne.getNom() + " » ?")) {
+                enregistrer(() -> produitService.supprimer(id), this::actualiser, "Produit supprimé.");
+            }
+        });
     }
 
     private void selectionnerProduit(Produit produit) {
-
-        produitSelectionne = produit;
-
         referenceField.setText(produit.getReference());
         nomField.setText(produit.getNom());
         prixField.setText(produit.getPrix().toPlainString());
@@ -295,7 +176,8 @@ public class ProduitController {
     }
 
     @FXML
-    private void viderFormulaire() {
+    @Override
+    protected void vider() {
 
         produitSelectionne = null;
 
@@ -309,6 +191,6 @@ public class ProduitController {
 
         produitTable.getSelectionModel().clearSelection();
 
-        messageLabel.setText("");
+        message("");
     }
 }

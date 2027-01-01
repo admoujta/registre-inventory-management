@@ -13,11 +13,16 @@ public class CategorieDAOImpl implements CategorieDAO {
     @Override
     public void ajouter(Categorie categorie) throws SQLException {
 
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            ajouter(conn, categorie);
+        }
+    }
+
+    // Le propriétaire de la connexion pilote la transaction.
+    public void ajouter(Connection conn, Categorie categorie) throws SQLException {
         String sql = "INSERT INTO categories (nom, description) VALUES (?, ?)";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, categorie.getNom());
             ps.setString(2, categorie.getDescription());

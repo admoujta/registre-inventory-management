@@ -4,6 +4,7 @@ import com.registre.services.UtilisateurService;
 import com.registre.dao.UtilisateurDAO;
 import com.registre.dao.impl.UtilisateurDAOImpl;
 import com.registre.models.Utilisateur;
+import com.registre.enums.Role;
 import com.registre.exceptions.*;
 import com.registre.utils.PasswordUtils;
 
@@ -18,9 +19,22 @@ public class UtilisateurServiceImpl implements UtilisateurService {
             new UtilisateurDAOImpl();
 
     @Override
+    public void initialiserAdmin(String nom, String email, String password) {
+        Utilisateur admin = new Utilisateur();
+        admin.setNom(nom);
+        admin.setEmail(email);
+        admin.setRole(Role.ADMIN);
+        creer(admin, password, true);
+    }
+
+    @Override
     public void ajouter(Utilisateur utilisateur, String password) {
 
         SecurityUtils.requireAdmin();
+        creer(utilisateur, password, false);
+    }
+
+    private void creer(Utilisateur utilisateur, String password, boolean installation) {
         valider(utilisateur);
         validerPassword(password);
 
@@ -35,13 +49,17 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         utilisateur.setActif(true);
 
         try {
-            utilisateurDAO.ajouter(utilisateur);
+            if (installation) {
+                utilisateurDAO.ajouterPremierAdmin(utilisateur);
+            } else {
+                utilisateurDAO.ajouter(utilisateur);
+            }
 
         } catch (SQLException e) {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cet email est deja utilise"
+                        "Cet e-mail est déjà utilisé"
                 );
             }
 
@@ -106,7 +124,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation", e
+                    "Erreur de récupération", e
             );
         }
     }
@@ -143,7 +161,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
             if (e.getErrorCode() == 1451) {
                 throw new ValidationException(
-                        "Cet utilisateur possede un historique"
+                        "Cet utilisateur possède un historique"
                 );
             }
 
@@ -205,7 +223,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cet email est deja utilise"
+                        "Cet e-mail est déjà utilisé"
                 );
             }
 
@@ -243,7 +261,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
         if (email == null || email.isBlank()) {
             throw new ValidationException(
-                    "Email obligatoire"
+                    "E-mail obligatoire"
             );
         }
 
@@ -253,7 +271,7 @@ public class UtilisateurServiceImpl implements UtilisateurService {
                 !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
 
             throw new ValidationException(
-                    "Email invalide"
+                    "E-mail invalide"
             );
         }
 
@@ -261,17 +279,17 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
         if (utilisateur.getRole() == null) {
             throw new ValidationException(
-                    "Role obligatoire"
+                    "Rôle obligatoire"
             );
         }
     }
 
     private void validerPassword(String password) {
 
-        if (password == null || password.length() < 12) {
+        if (password == null || password.isBlank() || password.length() < 12) {
 
             throw new ValidationException(
-                    "Le mot de passe doit contenir au moins 12 caracteres"
+                    "Le mot de passe doit contenir au moins 12 caractères"
             );
         }
     }

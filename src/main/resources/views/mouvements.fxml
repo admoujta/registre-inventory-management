@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.Group?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.registre.controllers.MouvementStockController" fx:id="page" styleClass="vue" fitToWidth="true">
+    <content>
+        <VBox styleClass="page" spacing="20" minWidth="725">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Mouvements de stock" styleClass="titre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="actualiserButton" text="Actualiser" onAction="#actualiser" styleClass="bouton" ><graphic><SVGPath content="M18 7 A8 8 0 0 0 3 6 M18 2 V7 H13 M2 13 A8 8 0 0 0 17 14 M2 18 V13 H7" styleClass="icone"/></graphic></Button>
+            </HBox>
+            <Label fx:id="messageLabel" styleClass="message" wrapText="true" managed="false" visible="false"/>
+            <HBox spacing="18">
+                <VBox styleClass="carte, operation" prefWidth="520" minWidth="320" HBox.hgrow="ALWAYS" spacing="18">
+                    <Label text="Nouveau mouvement" styleClass="section"/>
+                    <VBox spacing="7">
+                        <Label text="Produit" styleClass="legende"/>
+                        <ComboBox fx:id="produitCombo" maxWidth="Infinity" minWidth="0" prefWidth="100" promptText="Choisir un produit" onAction="#apercu"/>
+                    </VBox>
+                    <VBox spacing="7">
+                        <Label text="Type de mouvement" styleClass="legende"/>
+                        <ComboBox fx:id="typeCombo" maxWidth="Infinity" onAction="#apercu"/>
+                    </VBox>
+                    <VBox spacing="7">
+                        <Label text="Quantité" styleClass="legende"/>
+                        <TextField fx:id="quantiteField" promptText="Nombre d’unités"/>
+                    </VBox>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Button fx:id="enregistrerButton" text="Enregistrer le mouvement" onAction="#enregistrer" styleClass="primaire, connexionAction" contentDisplay="RIGHT" maxWidth="Infinity"><graphic><SVGPath content="M1 9 H17 M11 3 L17 9 L11 15" styleClass="icone"/></graphic></Button>
+                </VBox>
+                <VBox styleClass="carte, operation" prefWidth="335" minWidth="255" HBox.hgrow="ALWAYS" spacing="18">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="tuile, positif"><SVGPath content="M1 6 L10 1 L19 6 L10 11 Z M1 10 L10 15 L19 10 M1 14 L10 19 L19 14" styleClass="icone"/></StackPane>
+                        <Label text="Aperçu du stock" styleClass="section"/>
+                    </HBox>
+                    <VBox spacing="8" styleClass="bilan">
+                        <Label text="Stock disponible" styleClass="legende"/>
+                        <Label fx:id="disponibleLabel" text="—" styleClass="nombre"/>
+                    </VBox>
+                    <VBox spacing="8" styleClass="bilan, resultat">
+                        <Label text="Après le mouvement" styleClass="legende"/>
+                        <Label fx:id="apresLabel" text="—" styleClass="nombre"/>
+                    </VBox>
+                    <Label text="La confirmation mettra à jour le stock et inscrira l’opération dans l’historique." wrapText="true" styleClass="secondaire"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

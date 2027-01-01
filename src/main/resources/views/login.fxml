@@ -1,46 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.Group?>
+<?import javafx.geometry.Insets?>
 
-<VBox xmlns="http://javafx.com/javafx/23"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.registre.controllers.LoginController"
-      alignment="CENTER"
-      spacing="20"
-      prefWidth="900"
-      prefHeight="550">
-
-    <padding>
-        <Insets top="30" bottom="30"
-                left="30" right="30"/>
-    </padding>
-
-    <Label text="REGISTRE - Inventory Management"/>
-
-    <Label text="Connexion"/>
-
-    <VBox spacing="15" maxWidth="350">
-
-        <Label text="Adresse email"/>
-
-        <TextField fx:id="emailField"
-                   promptText="Votre email"/>
-
-        <Label text="Mot de passe"/>
-
-        <PasswordField fx:id="passwordField"
-                       promptText="Votre mot de passe"/>
-
-        <Button text="Se connecter"
-                onAction="#handleLogin"
-                defaultButton="true"
-                maxWidth="Infinity"/>
-
-        <Label fx:id="messageLabel"
-               wrapText="true"/>
-
-    </VBox>
-
-</VBox>
+<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.registre.controllers.LoginController" fx:id="page" styleClass="accueil" prefWidth="1040" prefHeight="650">
+    <HBox styleClass="cadreConnexion" maxWidth="956" maxHeight="558" alignment="CENTER">
+        <VBox fx:id="illustration" styleClass="illustration" alignment="CENTER_LEFT" spacing="18" HBox.hgrow="ALWAYS" prefWidth="450" minWidth="370">
+            <Label text="Votre inventaire,&#10;en un coup d’œil." styleClass="accroche"/>
+            <Label text="Produits, fournisseurs et mouvements de stock." wrapText="true" styleClass="secondaire"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <StackPane minHeight="230" prefHeight="298" VBox.vgrow="ALWAYS">
+                <Group>
+                    <SVGPath styleClass="illustrationSol" content="M-14 140 L165 49 L350 140 L165 239 Z"/>
+                    <SVGPath styleClass="grille" content="M-24 100 L225 232 M-15 60 L276 213 M21 35 L312 189 M75 16 L345 158 M122 -2 L360 124 M-25 153 L261 4 M1 189 L306 31 M35 211 L345 50 M95 225 L362 85 M148 242 L365 128"/>
+                    <Group translateX="14" translateY="32" scaleX="1" scaleY="1">
+                        <SVGPath fill="#71817d" content="M0 0 L76 -39 L152 0 L76 40 Z"/>
+                        <SVGPath fill="#445551" content="M0 0 L76 40 V126 L0 86 Z"/>
+                        <SVGPath fill="#243432" content="M76 40 L152 0 V86 L76 126 Z"/>
+                        <SVGPath fill="#17363344" content="M29 -15 L46 -24 L122 16 V40 L105 49 V25 Z"/>
+                        <SVGPath fill="#ffffffdd" content="M10 40 L52 62 V86 L10 64 Z"/>
+                        <SVGPath stroke="#495c59" fill="transparent" strokeWidth="2" content="M16 48 V61 M21 51 V64 M24 53 V65 M30 56 V69 M34 58 V71 M37 59 V72 M44 63 V75"/>
+                        <SVGPath stroke="#ffffffaa" fill="transparent" strokeWidth="2" content="M122 89 V71 L117 80 M122 71 L127 74 M136 82 V64 L131 73 M136 64 L141 67"/>
+                    </Group>
+                    <Group translateX="153" translateY="39" scaleX="0.93" scaleY="0.93">
+                        <SVGPath fill="#91e7c1" content="M0 0 L76 -39 L152 0 L76 40 Z"/>
+                        <SVGPath fill="#39ba87" content="M0 0 L76 40 V126 L0 86 Z"/>
+                        <SVGPath fill="#0c835d" content="M76 40 L152 0 V86 L76 126 Z"/>
+                        <SVGPath fill="#17363344" content="M29 -15 L46 -24 L122 16 V40 L105 49 V25 Z"/>
+                        <SVGPath fill="#ffffffdd" content="M10 40 L52 62 V86 L10 64 Z"/>
+                        <SVGPath stroke="#495c59" fill="transparent" strokeWidth="2" content="M16 48 V61 M21 51 V64 M24 53 V65 M30 56 V69 M34 58 V71 M37 59 V72 M44 63 V75"/>
+                        <SVGPath stroke="#ffffffaa" fill="transparent" strokeWidth="2" content="M122 89 V71 L117 80 M122 71 L127 74 M136 82 V64 L131 73 M136 64 L141 67"/>
+                    </Group>
+                    <Group translateX="91" translateY="-47" scaleX="0.93" scaleY="0.93">
+                        <SVGPath fill="#fdfefe" content="M0 0 L76 -39 L152 0 L76 40 Z"/>
+                        <SVGPath fill="#d2dedc" content="M0 0 L76 40 V126 L0 86 Z"/>
+                        <SVGPath fill="#a0b5b0" content="M76 40 L152 0 V86 L76 126 Z"/>
+                        <SVGPath fill="#17363344" content="M29 -15 L46 -24 L122 16 V40 L105 49 V25 Z"/>
+                        <SVGPath fill="#ffffffdd" content="M10 40 L52 62 V86 L10 64 Z"/>
+                        <SVGPath stroke="#495c59" fill="transparent" strokeWidth="2" content="M16 48 V61 M21 51 V64 M24 53 V65 M30 56 V69 M34 58 V71 M37 59 V72 M44 63 V75"/>
+                        <SVGPath stroke="#ffffffaa" fill="transparent" strokeWidth="2" content="M122 89 V71 L117 80 M122 71 L127 74 M136 82 V64 L131 73 M136 64 L141 67"/>
+                    </Group>
+                    <Group translateX="268" translateY="-12">
+                        <Circle radius="26" fill="#0b9365" stroke="#f2fffa" strokeWidth="4"/>
+                        <SVGPath fill="transparent" stroke="white" strokeWidth="4" strokeLineCap="ROUND" content="M-10 0 L-3 7 L11 -8"/>
+                    </Group>
+                </Group>
+            </StackPane>
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <VBox fx:id="panneau" styleClass="connexion" alignment="CENTER_LEFT" spacing="19" HBox.hgrow="ALWAYS" prefWidth="435" minWidth="360" maxWidth="485">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane styleClass="embleme" minWidth="38" prefWidth="38" maxWidth="38" minHeight="38" maxHeight="38">
+                    <Group scaleX="0.86" scaleY="0.86">
+                        <SVGPath fill="#ffffff" content="M3 0 H14 Q23 0 23 8 Q23 14 17 16 L24 24 H17 L9 15 V24 H3 Z"/>
+                        <SVGPath fill="#202b2b" content="M9 5 V11 H14 Q18 11 18 8 Q18 5 14 5 Z"/>
+                        <SVGPath fill="TRANSPARENT" stroke="#7deab0" strokeWidth="2.3" content="M-2 5 H1 M-2 11 H1 M-2 17 H1 M20 26 L23 29 L29 22"/>
+                    </Group>
+                </StackPane>
+                <Label text="REGISTRE" styleClass="wordmark"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="themeButton" onAction="#changerTheme" styleClass="outil" ><graphic><SVGPath content="M18 13 A9 9 0 0 1 7 2 A9 9 0 1 0 18 13 Z" styleClass="icone"/></graphic></Button>
+            </HBox>
+            <VBox spacing="7" styleClass="intro">
+                <Label text="Connexion" styleClass="titre"/>
+                <Label text="Accédez à votre espace de travail." styleClass="secondaire"/>
+            </VBox>
+            <VBox spacing="8">
+                <Label text="Adresse e-mail" styleClass="legende"/>
+                <HBox alignment="CENTER_LEFT" styleClass="saisie">
+                    <SVGPath content="M1 3 H19 V17 H1 Z M1 4 L10 11 L19 4" styleClass="icone"/>
+                    <TextField fx:id="emailField" promptText="vous@exemple.ma" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="8">
+                <Label text="Mot de passe" styleClass="legende"/>
+                <HBox alignment="CENTER_LEFT" styleClass="saisie">
+                    <SVGPath content="M3 8 H17 V19 H3 Z M6 8 V5 A4 4 0 0 1 14 5 V8 M10 12 V15" styleClass="icone"/>
+                    <PasswordField fx:id="passwordField" promptText="Votre mot de passe" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="visibleField" managed="false" visible="false" promptText="Votre mot de passe" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="oeilButton" onAction="#afficherMotDePasse" styleClass="outil" accessibleText="Afficher le mot de passe"><graphic><SVGPath content="M0 10 Q10 -3 20 10 Q10 23 0 10 Z M7 10 A3 3 0 1 0 13 10 A3 3 0 1 0 7 10" styleClass="icone"/></graphic></Button>
+                </HBox>
+            </VBox>
+            <Button fx:id="connexionButton" text="Se connecter" onAction="#handleLogin" styleClass="primaire, connexionAction" maxWidth="Infinity" defaultButton="true" contentDisplay="RIGHT"><graphic><SVGPath content="M1 9 H17 M11 3 L17 9 L11 15" styleClass="icone"/></graphic></Button>
+            <HBox spacing="8" alignment="CENTER_LEFT" minHeight="34">
+                <ProgressIndicator fx:id="attente" prefWidth="18" prefHeight="18" maxWidth="18" maxHeight="18"/>
+                <Label fx:id="messageLabel" styleClass="message" wrapText="true" managed="false" visible="false"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</StackPane>

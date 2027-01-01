@@ -1,0 +1,241 @@
+/* Les couleurs nommées sont héritées par les contrôles et leurs menus. */
+.root {
+    -fond: #f4f6f8;
+    -surface: #ffffff;
+    -voile: #f7f9fa;
+    -encre: #1c282d;
+    -texte: #37454c;
+    -muet: #677780;
+    -ligne: #e2e8ea;
+    -contour: #d3dde0;
+    -accent: #087753;
+    -vif: #109768;
+    -menthe: #e4f6ee;
+    -bleu: #385f99;
+    -ciel: #eaf1fc;
+    -gris: #eaf0f2;
+    -orange: #a6540c;
+    -creme: #fff1dd;
+    -danger: #bb393e;
+    -rose: #fcebee;
+    -inverse: #213331;
+    -graphite: #586b77;
+    -ombre: rgba(16,35,46,0.055);
+    -fx-background-color: -fond;
+    -fx-base: -surface;
+    -fx-control-inner-background: -surface;
+    -fx-background: -fond;
+    -fx-text-background-color: -encre;
+    -fx-text-base-color: -encre;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-accent: -vif;
+    -fx-focus-color: -vif;
+    -fx-faint-focus-color: transparent;
+}
+.root.sombre {
+    -fond: #11171c;
+    -surface: #1b232a;
+    -voile: #222d34;
+    -encre: #f3f6f8;
+    -texte: #dbe4e7;
+    -muet: #a0b0ba;
+    -ligne: #303d45;
+    -contour: #40505a;
+    -accent: #70e5b2;
+    -vif: #37c491;
+    -menthe: #173d34;
+    -bleu: #a3c6ff;
+    -ciel: #223953;
+    -gris: #2d3d46;
+    -orange: #ffbf77;
+    -creme: #453421;
+    -danger: #ff969c;
+    -rose: #4b282f;
+    -inverse: #22634e;
+    -graphite: #96a9bd;
+    -ombre: rgba(0,0,0,0.17);
+}
+.label, .check-box { -fx-text-fill: -texte; }
+.titre, .section, .gras, .wordmark, .nombre, .chiffre, .accroche {
+    -fx-font-weight: bold;
+    -fx-text-fill: -encre;
+}
+.titre { -fx-font-size: 27px; }
+.section { -fx-font-size: 16px; }
+.nombre { -fx-font-size: 27px; }
+.montant { -fx-font-size: 25px; -fx-text-fill: -accent; }
+.chiffre { -fx-font-size: 23px; }
+.legende { -fx-font-weight: bold; -fx-text-fill: -texte; -fx-font-size: 12.5px; }
+.petit { -fx-text-fill: -muet; -fx-font-size: 12px; }
+.secondaire, .message { -fx-text-fill: -muet; }
+.message.erreur { -fx-text-fill: -danger; -fx-background-color: -rose; -fx-padding: 9 13; -fx-background-radius: 8; }
+.toast {
+    -fx-text-fill: white; -fx-background-color: -inverse;
+    -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 14 22;
+    -fx-effect: dropshadow(gaussian, rgba(10,26,32,.17), 18, .06, 0, 5);
+}
+.vue, .menuScroll, .vue > .viewport, .menuScroll > .viewport {
+    -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0;
+}
+.vue:disabled, .accueil:disabled { -fx-opacity: 1; }
+.scroll-bar { -fx-background-color: transparent; -fx-pref-width: 10; -fx-pref-height: 10; }
+.scroll-bar .thumb { -fx-background-color: -contour; -fx-background-radius: 10; -fx-background-insets: 2; }
+.scroll-bar .thumb:hover { -fx-background-color: -muet; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
+.page { -fx-padding: 25 29 28 29; -fx-background-color: -fond; }
+.carte, .table-view, .cadreConnexion {
+    -fx-background-color: -surface;
+    -fx-background-radius: 15;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 15;
+    -fx-padding: 19;
+    -fx-effect: dropshadow(gaussian, -ombre, 10, 0.03, 0, 3);
+}
+.fiche { -fx-padding: 16 20 18 20; }
+.filtre { -fx-padding: 12 17; }
+.operation { -fx-padding: 26; }
+.bilan { -fx-background-color: -voile; -fx-background-radius: 12; -fx-padding: 17; }
+.resultat { -fx-background-color: -menthe; }
+.resultat .nombre { -fx-text-fill: -accent; }
+.badge { -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 20; }
+.positif { -fx-background-color: -menthe; -fx-text-fill: -accent; }
+.negatif { -fx-background-color: -rose; -fx-text-fill: -danger; }
+.attention { -fx-background-color: -creme; -fx-text-fill: -orange; }
+.neutre { -fx-background-color: -gris; -fx-text-fill: -texte; }
+.bleu { -fx-background-color: -ciel; -fx-text-fill: -bleu; }
+.icone { -fx-stroke: -muet; -fx-stroke-width: 1.65; -fx-stroke-line-join: round; -fx-stroke-line-cap: round; -fx-fill: transparent; }
+.positif .icone, .lien .icone { -fx-stroke: -accent; }
+.bleu .icone { -fx-stroke: -bleu; }
+.attention .icone { -fx-stroke: -orange; }
+.neutre .icone { -fx-stroke: -texte; }
+
+/* Boutons, dialogues et formulaires */
+.button, .text-field, .combo-box, .date-picker, .saisie {
+    -fx-background-color: -surface; -fx-background-radius: 9; -fx-background-insets: 0;
+    -fx-border-color: -contour; -fx-border-radius: 9; -fx-min-height: 38;
+}
+.button {
+    -fx-alignment: center; -fx-cursor: hand; -fx-padding: 8 14;
+    -fx-text-fill: -texte; -fx-font-weight: bold; -fx-graphic-text-gap: 8;
+}
+.button:hover { -fx-background-color: -voile; -fx-border-color: -muet; }
+.button:pressed { -fx-scale-x: .975; -fx-scale-y: .975; }
+.button:focused { -fx-border-color: -vif; }
+.button.primaire { -fx-background-color: #087c58; -fx-border-color: #087c58; -fx-text-fill: white; }
+.button.primaire .icone { -fx-stroke: white; }
+.button.primaire:hover { -fx-background-color: #066846; -fx-border-color: #066846; }
+.button.primaire:focused { -fx-border-color: #4bce9b; }
+.button.danger { -fx-text-fill: -danger; -fx-border-color: -ligne; }
+.danger .icone { -fx-stroke: -danger; }
+.button.danger:hover { -fx-background-color: -rose; -fx-border-color: -danger; }
+.button.discret, .button.outil, .button.lien, .button.groupe, .button.navigation {
+    -fx-background-color: transparent; -fx-border-color: transparent;
+}
+.button.discret:hover, .button.outil:hover, .button.groupe:hover, .button.navigation:hover { -fx-background-color: -gris; }
+.button.outil { -fx-padding: 7; -fx-min-width: 36; -fx-min-height: 36; }
+.button.lien { -fx-text-fill: -accent; -fx-padding: 4 5; -fx-min-height: 26; -fx-font-size: 12px; }
+.button.lien:hover { -fx-background-color: -menthe; }
+.button.lien .icone { -fx-scale-x: .82; -fx-scale-y: .82; }
+.text-field { -fx-text-fill: -encre; -fx-prompt-text-fill: -muet; -fx-padding: 8 12; -fx-highlight-fill: -menthe; -fx-highlight-text-fill: -encre; }
+.text-field:focused, .combo-box:focused, .date-picker:focused, .saisie:focus-within { -fx-border-color: -vif; }
+.saisie { -fx-padding: 0 10 0 13; -fx-spacing: 1; }
+.saisie .text-field, .date-picker > .text-field { -fx-background-color: transparent; -fx-border-color: transparent; -fx-min-height: 35; }
+.combo-box, .check-box, .date-picker .arrow-button { -fx-cursor: hand; }
+.combo-box .list-cell { -fx-padding: 7 12; -fx-text-fill: -texte; }
+.combo-box .arrow-button, .date-picker .arrow-button { -fx-background-color: transparent; -fx-padding: 0 12; }
+.combo-box .arrow, .date-picker .arrow-button .arrow { -fx-background-color: -muet; }
+.combo-box-popup .list-view { -fx-background-color: -surface; -fx-padding: 5; -fx-background-radius: 9; -fx-effect: dropshadow(gaussian, rgba(0,0,0,.16), 18, .02, 0, 5); }
+.combo-box-popup .list-cell { -fx-background-color: -surface; -fx-text-fill: -texte; -fx-padding: 10; -fx-background-radius: 6; }
+.combo-box-popup .list-cell:filled:hover, .combo-box-popup .list-cell:filled:selected { -fx-background-color: -menthe; -fx-text-fill: -accent; }
+.check-box .box { -fx-background-color: -surface; -fx-border-color: -contour; -fx-border-radius: 5; -fx-background-radius: 5; }
+.check-box:selected .box { -fx-background-color: #087c58; -fx-border-color: #087c58; }
+.check-box:selected .mark { -fx-background-color: white; }
+.dialog-pane, .dialog-pane:header .header-panel, .dialog-pane .button-bar { -fx-background-color: -surface; }
+.dialog-pane { -fx-padding: 15; }
+.dialog-pane .header-panel .label { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -encre; }
+.dialog-pane .button { -fx-min-width: 112; }
+
+/* Navigation */
+.menu { -fx-background-color: -surface; -fx-border-color: -ligne; -fx-border-width: 0 1 0 0; -fx-padding: 20 0 12 0; }
+.marque { -fx-padding: 0 0 14 20; }
+.embleme { -fx-background-color: #202b2b; -fx-background-radius: 11; -fx-border-radius: 11; -fx-border-color: #3c4847; }
+.wordmark { -fx-font-size: 20px; }
+.navListe { -fx-padding: 2 14; }
+.button.navigation {
+    -fx-font-size: 13.5px; -fx-font-weight: normal; -fx-text-fill: -texte;
+    -fx-alignment: center-left; -fx-padding: 10 13; -fx-min-height: 43; -fx-graphic-text-gap: 13;
+}
+.button.navigation.actif { -fx-background-color: -menthe; -fx-text-fill: -accent; -fx-font-weight: bold; }
+.navigation.actif .icone { -fx-stroke: -accent; -fx-stroke-width: 2; }
+.button.groupe { -fx-alignment: center-left; -fx-padding: 12 10 6 12; -fx-text-fill: -muet; -fx-font-size: 10.5px; -fx-graphic-text-gap: 10; }
+.groupe .icone { -fx-rotate: -90; -fx-scale-x: .75; -fx-scale-y: .75; }
+.groupe.ouvert .icone { -fx-rotate: 0; }
+.profil { -fx-padding: 17 14 0 14; -fx-border-color: -ligne; -fx-border-width: 1 0 0 0; }
+.profilLigne { -fx-padding: 0 4 0 6; }
+.avatar { -fx-font-weight: bold; -fx-background-color: -menthe; -fx-text-fill: -accent; -fx-background-radius: 30; }
+.button.deconnexion:hover { -fx-background-color: -rose; -fx-text-fill: -danger; }
+.deconnexion:hover .icone { -fx-stroke: -danger; }
+.barre { -fx-background-color: -surface; -fx-padding: 14 25 14 21; -fx-border-color: -ligne; -fx-border-width: 0 0 1 0; }
+.trait { -fx-background-color: -ligne; -fx-pref-width: 1; -fx-max-height: 22; }
+.progress-bar { -fx-max-height: 3; -fx-min-height: 3; -fx-padding: 0; }
+.progress-bar .track { -fx-background-color: transparent; }
+.progress-bar .bar { -fx-background-color: -vif; -fx-background-insets: 0; -fx-padding: 1; }
+
+/* Catalogue */
+.table-view { -fx-padding: 5; -fx-selection-bar: -menthe; -fx-selection-bar-non-focused: -menthe; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler {
+    -fx-background-color: -voile; -fx-pref-height: 40; -fx-border-width: 0;
+}
+.table-view .column-header .label { -fx-alignment: center-left; -fx-padding: 0 9; -fx-text-fill: -muet; -fx-font-size: 12px; }
+.table-row-cell { -fx-cell-size: 43; -fx-background-color: -surface; }
+.table-cell { -fx-alignment: center-left; -fx-text-fill: -texte; -fx-padding: 0 9; -fx-border-color: transparent transparent -ligne transparent; }
+.table-cell.principal { -fx-font-weight: bold; -fx-text-fill: -encre; }
+.table-cell.code { -fx-text-fill: -accent; -fx-font-weight: bold; -fx-font-size: 12px; }
+.table-row-cell:empty .table-cell { -fx-border-color: transparent; }
+.table-row-cell:filled:hover { -fx-background-color: -voile; }
+.table-row-cell:filled:selected { -fx-background-color: -menthe; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: -accent; }
+.table-view .placeholder .label { -fx-text-fill: -muet; }
+
+/* Connexion */
+.accueil { -fx-background-color: -fond; -fx-padding: 25; }
+.cadreConnexion { -fx-padding: 8; -fx-background-radius: 24; -fx-border-radius: 24; -fx-effect: dropshadow(gaussian, -ombre, 36, .04, 0, 12); }
+.illustration { -fx-background-color: -voile; -fx-background-radius: 18; -fx-padding: 38; }
+.accroche { -fx-font-size: 33px; }
+.illustrationSol { -fx-fill: -gris; }
+.grille { -fx-stroke: -contour; -fx-fill: transparent; -fx-stroke-width: 1; }
+.connexion { -fx-padding: 32 46; }
+.intro { -fx-padding: 8 0 3 0; }
+.connexion .saisie { -fx-min-height: 45; }
+.connexionAction { -fx-min-height: 45; -fx-graphic-text-gap: 14; }
+
+/* Tableau de bord */
+.tuile { -fx-min-width: 32; -fx-max-width: 32; -fx-min-height: 32; -fx-max-height: 32; -fx-background-radius: 10; }
+.tuile .icone { -fx-scale-x: .88; -fx-scale-y: .88; }
+.kpi { -fx-padding: 15 17 17 17; }
+.kpi:hover { -fx-border-color: -contour; -fx-effect: dropshadow(gaussian, -ombre, 17, .10, 0, 6); }
+.ligne { -fx-padding: 7 0; -fx-border-color: -ligne; -fx-border-width: 1 0 0 0; }
+.ligne:hover { -fx-background-color: -voile; }
+.chart, .chart-content { -fx-padding: 0; }
+.chart { -fx-legend-visible: false; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -ligne; -fx-stroke-dash-array: 4 4; }
+.chart-vertical-grid-lines, .chart-horizontal-zero-line, .chart-vertical-zero-line { -fx-stroke: transparent; }
+.axis { -fx-tick-label-fill: -muet; -fx-tick-label-font-size: 10.5px; -fx-border-color: transparent; -fx-tick-length: 2; }
+.axis-tick-mark, .axis-minor-tick-mark { -fx-stroke: transparent; }
+.default-color0.chart-series-area-line { -fx-stroke: -vif; -fx-stroke-width: 2.5px; }
+.default-color0.chart-series-area-fill { -fx-fill: linear-gradient(to bottom, rgba(20,179,122,.24), rgba(20,179,122,.01)); }
+.default-color0.chart-bar { -fx-bar-fill: -vif; -fx-background-color: -vif; -fx-background-radius: 4 4 0 0; -fx-background-insets: 0; }
+.default-color1.chart-bar { -fx-bar-fill: -graphite; -fx-background-color: -graphite; -fx-background-radius: 4 4 0 0; -fx-background-insets: 0; }
+.chart-bar:hover { -fx-opacity: .72; }
+.vertPoint { -fx-fill: -vif; }
+.grisPoint { -fx-fill: -graphite; }
+.jaunePoint { -fx-fill: #e6a041; }
+.rougePoint { -fx-fill: #e26464; }
+.default-color0.chart-pie { -fx-pie-color: -vif; }
+.default-color1.chart-pie { -fx-pie-color: #e6a041; }
+.default-color2.chart-pie { -fx-pie-color: #e26464; }
+.chart-pie { -fx-background-color: -fx-pie-color; -fx-background-insets: 0; -fx-border-color: -surface; -fx-border-width: 1.2; }
+.centreDonut { -fx-background-color: -surface; -fx-background-radius: 75; }

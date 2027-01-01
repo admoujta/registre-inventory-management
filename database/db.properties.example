@@ -1,0 +1,4 @@
+# Copier dans database/db.properties puis remplir les valeurs localement.
+db.url=jdbc:mysql://localhost:3306/registre_db
+db.username=
+db.password=

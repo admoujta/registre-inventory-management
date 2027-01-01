@@ -1,7 +1,6 @@
 package com.registre.utils;
 
-import com.registre.models.Utilisateur;
-import com.registre.enums.Role;
+import com.registre.exceptions.ValidationException;
 import com.registre.services.UtilisateurService;
 import com.registre.services.impl.UtilisateurServiceImpl;
 
@@ -14,15 +13,6 @@ public class AdminInitializer {
 
         UtilisateurService service =
                 new UtilisateurServiceImpl();
-
-        boolean adminExiste = service.findAll()
-                .stream()
-                .anyMatch(u -> u.getRole() == Role.ADMIN);
-
-        if (adminExiste) {
-            System.out.println("Un administrateur existe deja.");
-            return;
-        }
 
         Console console = System.console();
 
@@ -42,17 +32,13 @@ public class AdminInitializer {
             return;
         }
 
-        Utilisateur admin = new Utilisateur();
-
-        admin.setNom(nom);
-        admin.setEmail(email);
-        admin.setRole(Role.ADMIN);
-
         try {
-            service.ajouter(admin, new String(password));
-
-            System.out.println("Administrateur cree avec succes.");
-
+            service.initialiserAdmin(nom, email, new String(password));
+            System.out.println("Administrateur créé.");
+        } catch (ValidationException e) {
+            System.err.println(e.getMessage());
+        } catch (RuntimeException e) {
+            System.err.println("Initialisation impossible. Vérifiez la configuration MySQL.");
         } finally {
             Arrays.fill(password, '\0');
         }

@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL UNIQUE,
     description TEXT
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS fournisseurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS fournisseurs (
     telephone VARCHAR(20),
     email VARCHAR(150),
     adresse VARCHAR(255)
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
     sel VARCHAR(255) NOT NULL,
     role ENUM('ADMIN', 'GESTIONNAIRE') NOT NULL,
     actif BOOLEAN NOT NULL DEFAULT TRUE
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS produits (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS produits (
 
     FOREIGN KEY (categorie_id) REFERENCES categories(id),
     FOREIGN KEY (fournisseur_id) REFERENCES fournisseurs(id)
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS mouvements_stock (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -52,4 +52,4 @@ CREATE TABLE IF NOT EXISTS mouvements_stock (
 
     FOREIGN KEY (produit_id) REFERENCES produits(id),
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id)
-);
+) ENGINE=InnoDB;

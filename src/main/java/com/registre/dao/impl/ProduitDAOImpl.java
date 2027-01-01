@@ -28,6 +28,13 @@ public class ProduitDAOImpl implements ProduitDAO {
     @Override
     public void ajouter(Produit produit) throws SQLException {
 
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            ajouter(conn, produit);
+        }
+    }
+
+    // Le propriétaire de la connexion pilote la transaction.
+    public void ajouter(Connection conn, Produit produit) throws SQLException {
         String sql = """
                 INSERT INTO produits
                 (reference, nom, prix, quantite, seuil_alerte,
@@ -35,9 +42,7 @@ public class ProduitDAOImpl implements ProduitDAO {
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, produit.getReference());
             ps.setString(2, produit.getNom());

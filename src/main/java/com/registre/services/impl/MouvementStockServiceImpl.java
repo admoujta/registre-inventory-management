@@ -2,16 +2,15 @@ package com.registre.services.impl;
 
 import com.registre.services.MouvementStockService;
 import com.registre.services.ProduitService;
-import com.registre.services.UtilisateurService;
 import com.registre.dao.MouvementStockDAO;
 import com.registre.dao.impl.MouvementStockDAOImpl;
 import com.registre.models.MouvementStock;
 import com.registre.models.Produit;
-import com.registre.models.Utilisateur;
 import com.registre.enums.TypeMouvement;
 import com.registre.exceptions.*;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import com.registre.utils.SecurityUtils;
@@ -25,9 +24,6 @@ public class MouvementStockServiceImpl
 
     private final ProduitService produitService =
             new ProduitServiceImpl();
-
-    private final UtilisateurService utilisateurService =
-            new UtilisateurServiceImpl();
 
     @Override
     public void ajouter(MouvementStock mouvement) {
@@ -45,16 +41,6 @@ public class MouvementStockServiceImpl
                 mouvement.getProduit().getId()
         );
 
-        Utilisateur utilisateur = utilisateurService.findById(
-                mouvement.getUtilisateur().getId()
-        );
-
-        if (!utilisateur.isActif()) {
-            throw new ValidationException(
-                    "Ce compte est desactive"
-            );
-        }
-
         if (mouvement.getType() == TypeMouvement.SORTIE &&
                 mouvement.getQuantite() > produit.getQuantite()) {
 
@@ -63,8 +49,12 @@ public class MouvementStockServiceImpl
             );
         }
 
+        if (mouvement.getType() == TypeMouvement.ENTREE &&
+                mouvement.getQuantite() > Integer.MAX_VALUE - produit.getQuantite()) {
+            throw new ValidationException("La quantité dépasse la capacité du stock.");
+        }
+
         mouvement.setProduit(produit);
-        mouvement.setUtilisateur(utilisateur);
         mouvement.setDate(LocalDateTime.now());
 
         try {
@@ -110,7 +100,7 @@ public class MouvementStockServiceImpl
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation", e
+                    "Erreur de récupération", e
             );
         }
     }
@@ -135,7 +125,7 @@ public class MouvementStockServiceImpl
     public List<MouvementStock> findByUtilisateur(int utilisateurId) {
 
         SecurityUtils.requireLogin();
-        utilisateurService.findById(utilisateurId);
+        if (utilisateurId <= 0) throw new ValidationException("Utilisateur invalide");
 
         try {
             return mouvementDAO.findByUtilisateur(utilisateurId);
@@ -167,6 +157,19 @@ public class MouvementStockServiceImpl
         }
     }
 
+    @Override
+    public List<MouvementStock> rechercher(Integer produitId, LocalDate debut, LocalDate fin, TypeMouvement type) {
+        SecurityUtils.requireLogin();
+        if (debut != null && fin != null && fin.isBefore(debut)) {
+            throw new ValidationException("La date de fin doit suivre la date de début.");
+        }
+        try {
+            return mouvementDAO.rechercher(produitId, debut, fin, type);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Impossible de charger l’historique.", e);
+        }
+    }
+
     private void valider(MouvementStock mouvement) {
 
         if (mouvement == null) {
@@ -183,7 +186,7 @@ public class MouvementStockServiceImpl
 
         if (mouvement.getQuantite() <= 0) {
             throw new ValidationException(
-                    "La quantite doit etre positive"
+                    "La quantité doit être positive"
             );
         }
 

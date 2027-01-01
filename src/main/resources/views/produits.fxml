@@ -1,152 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.Group?>
 
-<VBox xmlns="http://javafx.com/javafx/23"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.registre.controllers.ProduitController"
-      spacing="15">
-
-    <padding>
-        <Insets top="20" bottom="20"
-                left="20" right="20"/>
-    </padding>
-
-    <Label text="Gestion des produits"/>
-
-    <Separator/>
-
-    <HBox spacing="10">
-
-        <TextField fx:id="rechercheField"
-                   promptText="Nom ou référence"
-                   HBox.hgrow="ALWAYS"
-                   onAction="#rechercher"/>
-
-        <Button text="Rechercher"
-                onAction="#rechercher"/>
-
-        <Button text="Actualiser"
-                onAction="#actualiser"/>
-
-    </HBox>
-
-    <TableView fx:id="produitTable"
-               VBox.vgrow="ALWAYS"
-               prefHeight="300">
-
-        <columns>
-
-            <TableColumn fx:id="referenceColumn"
-                         text="Référence"
-                         prefWidth="100"/>
-
-            <TableColumn fx:id="nomColumn"
-                         text="Nom"
-                         prefWidth="150"/>
-
-            <TableColumn fx:id="prixColumn"
-                         text="Prix (MAD)"
-                         prefWidth="90"/>
-
-            <TableColumn fx:id="quantiteColumn"
-                         text="Quantité"
-                         prefWidth="80"/>
-
-            <TableColumn fx:id="seuilColumn"
-                         text="Seuil"
-                         prefWidth="70"/>
-
-            <TableColumn fx:id="categorieColumn"
-                         text="Catégorie"
-                         prefWidth="130"/>
-
-            <TableColumn fx:id="fournisseurColumn"
-                         text="Fournisseur"
-                         prefWidth="130"/>
-
-        </columns>
-
-    </TableView>
-
-    <Separator/>
-
-    <Label text="Informations du produit"/>
-
-    <GridPane hgap="15" vgap="12">
-
-        <Label text="Référence"
-               GridPane.columnIndex="0"
-               GridPane.rowIndex="0"/>
-
-        <TextField fx:id="referenceField"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="0"/>
-
-        <Label text="Nom"
-               GridPane.columnIndex="2"
-               GridPane.rowIndex="0"/>
-
-        <TextField fx:id="nomField"
-                   GridPane.columnIndex="3"
-                   GridPane.rowIndex="0"/>
-
-        <Label text="Prix (MAD)"
-               GridPane.columnIndex="0"
-               GridPane.rowIndex="1"/>
-
-        <TextField fx:id="prixField"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="1"/>
-
-        <Label text="Seuil d'alerte"
-               GridPane.columnIndex="2"
-               GridPane.rowIndex="1"/>
-
-        <TextField fx:id="seuilField"
-                   GridPane.columnIndex="3"
-                   GridPane.rowIndex="1"/>
-
-        <Label text="Catégorie"
-               GridPane.columnIndex="0"
-               GridPane.rowIndex="2"/>
-
-        <ComboBox fx:id="categorieCombo"
-                  prefWidth="200"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="2"/>
-
-        <Label text="Fournisseur"
-               GridPane.columnIndex="2"
-               GridPane.rowIndex="2"/>
-
-        <ComboBox fx:id="fournisseurCombo"
-                  prefWidth="200"
-                  GridPane.columnIndex="3"
-                  GridPane.rowIndex="2"/>
-
-    </GridPane>
-
-    <HBox spacing="15">
-
-        <Button text="Ajouter"
-                onAction="#ajouter"/>
-
-        <Button text="Modifier"
-                onAction="#modifier"/>
-
-        <Button fx:id="supprimerButton"
-                text="Supprimer"
-                onAction="#supprimer"/>
-
-        <Button text="Vider"
-                onAction="#viderFormulaire"/>
-
-    </HBox>
-
-    <Label fx:id="messageLabel"
-           wrapText="true"/>
-
-</VBox>
+<ScrollPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.registre.controllers.ProduitController" fx:id="page" styleClass="vue"
+            fitToWidth="true" fitToHeight="true">
+    <content>
+        <VBox spacing="14" styleClass="page" minWidth="730">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Label text="Produits" styleClass="titre"/>
+                <Label fx:id="nombreLabel" styleClass="badge, neutre"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="ficheButton" text="Masquer la fiche" onAction="#basculerFiche" styleClass="lien"><graphic><SVGPath styleClass="icone" content="M1 15 L2 10 L12 0 L16 4 L6 14 Z M10 2 L14 6"/></graphic></Button>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <HBox alignment="CENTER_LEFT" styleClass="saisie" HBox.hgrow="ALWAYS">
+                    <SVGPath styleClass="icone" content="M1 8 A7 7 0 1 0 15 8 A7 7 0 0 0 1 8 M13 13 L18 18"/>
+                    <TextField fx:id="rechercheField" promptText="Nom, référence, catégorie ou fournisseur" onAction="#rechercher" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button text="Rechercher" onAction="#rechercher" styleClass="bouton"></Button>
+                <Button text="Actualiser" onAction="#actualiser" styleClass="bouton"><graphic><SVGPath styleClass="icone" content="M18 7 A8 8 0 0 0 3 6 M18 2 V7 H13 M2 13 A8 8 0 0 0 17 14 M2 18 V13 H7"/></graphic></Button>
+            </HBox>
+            <Label fx:id="messageLabel" styleClass="message" wrapText="true" visible="false" managed="false"/>
+            <TableView fx:id="produitTable" VBox.vgrow="ALWAYS" prefHeight="300" minHeight="150">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"/></columnResizePolicy>
+                <placeholder><Label text="Aucune donnée à afficher" styleClass="secondaire"/></placeholder>
+                <columns>
+                    <TableColumn styleClass="code" fx:id="referenceColumn" text="Référence" prefWidth="110"/>
+                    <TableColumn styleClass="principal" fx:id="nomColumn" text="Produit" prefWidth="235"/>
+                    <TableColumn fx:id="prixColumn" text="Prix (MAD)" prefWidth="105"/>
+                    <TableColumn fx:id="quantiteColumn" text="Quantité" prefWidth="85"/>
+                    <TableColumn fx:id="seuilColumn" text="Seuil" prefWidth="68"/>
+                    <TableColumn fx:id="categorieColumn" text="Catégorie" prefWidth="120"/>
+                    <TableColumn fx:id="fournisseurColumn" text="Fournisseur" prefWidth="170"/>
+                </columns>
+            </TableView>
+            <VBox fx:id="formulaire" styleClass="carte, fiche" spacing="13" maxHeight="-Infinity">
+                <Label text="Fiche produit" styleClass="section"/>
+                <HBox spacing="12">
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Référence *" styleClass="legende"/>
+                        <TextField fx:id="referenceField" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Nom *" styleClass="legende"/>
+                        <TextField fx:id="nomField" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Prix en MAD *" styleClass="legende"/>
+                        <TextField fx:id="prixField" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="12">
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Seuil d’alerte *" styleClass="legende"/>
+                        <TextField fx:id="seuilField" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Catégorie *" styleClass="legende"/>
+                        <ComboBox fx:id="categorieCombo" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox minWidth="0" HBox.hgrow="ALWAYS" prefWidth="1" spacing="5">
+                        <Label text="Fournisseur *" styleClass="legende"/>
+                        <ComboBox fx:id="fournisseurCombo" minWidth="0" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button text="Ajouter" onAction="#ajouter" styleClass="primaire"><graphic><SVGPath styleClass="icone" content="M1 8 H15 M8 1 V15"/></graphic></Button>
+                    <Button text="Modifier" onAction="#modifier"/>
+                    <Button text="Vider" onAction="#vider" styleClass="discret"></Button>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimer" styleClass="danger"><graphic><SVGPath styleClass="icone" content="M1 4 H17 M6 4 V1 H12 V4 M3 4 L4 18 H14 L15 4 M7 8 V14 M11 8 V14"/></graphic></Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

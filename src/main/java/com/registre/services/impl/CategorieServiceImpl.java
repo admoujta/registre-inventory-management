@@ -29,7 +29,7 @@ public class CategorieServiceImpl implements CategorieService {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cette categorie existe deja"
+                        "Cette catégorie existe déjà"
                 );
             }
 
@@ -41,13 +41,14 @@ public class CategorieServiceImpl implements CategorieService {
 
     @Override
     public Categorie findById(int id) {
+        SecurityUtils.requireAdmin();
 
         try {
             Categorie categorie = categorieDAO.findById(id);
 
             if (categorie == null) {
                 throw new EntiteIntrouvableException(
-                        "Categorie introuvable"
+                        "Catégorie introuvable"
                 );
             }
 
@@ -63,13 +64,13 @@ public class CategorieServiceImpl implements CategorieService {
     @Override
     public List<Categorie> findAll() {
 
-        SecurityUtils.requireLogin();
+        SecurityUtils.requireAdmin();
         try {
             return categorieDAO.findAll();
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation", e
+                    "Erreur de récupération", e
             );
         }
     }
@@ -77,7 +78,7 @@ public class CategorieServiceImpl implements CategorieService {
     @Override
     public void modifier(Categorie categorie) {
 
-        SecurityUtils.requireLogin();
+        SecurityUtils.requireAdmin();
         valider(categorie);
         findById(categorie.getId());
         verifierDoublon(categorie);
@@ -89,7 +90,7 @@ public class CategorieServiceImpl implements CategorieService {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cette categorie existe deja"
+                        "Cette catégorie existe déjà"
                 );
             }
 
@@ -112,7 +113,7 @@ public class CategorieServiceImpl implements CategorieService {
 
             if (e.getErrorCode() == 1451) {
                 throw new ValidationException(
-                        "Cette categorie contient des produits"
+                        "Cette catégorie contient des produits"
                 );
             }
 
@@ -127,7 +128,7 @@ public class CategorieServiceImpl implements CategorieService {
 
         if (categorie == null) {
             throw new ValidationException(
-                    "Categorie obligatoire"
+                    "Catégorie obligatoire"
             );
         }
 
@@ -157,7 +158,7 @@ public class CategorieServiceImpl implements CategorieService {
                     c.getId() != categorie.getId()) {
 
                 throw new DuplicateException(
-                        "Cette categorie existe deja"
+                        "Cette catégorie existe déjà"
                 );
             }
         }

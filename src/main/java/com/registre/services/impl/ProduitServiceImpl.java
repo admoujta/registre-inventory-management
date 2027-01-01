@@ -27,7 +27,7 @@ public class ProduitServiceImpl implements ProduitService {
     @Override
     public void ajouter(Produit produit) {
 
-        SecurityUtils.requireLogin();
+        SecurityUtils.requireAdmin();
         valider(produit);
 
         produit.setQuantite(0);
@@ -39,7 +39,7 @@ public class ProduitServiceImpl implements ProduitService {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cette reference existe deja"
+                        "Cette référence existe déjà"
                 );
             }
 
@@ -81,7 +81,7 @@ public class ProduitServiceImpl implements ProduitService {
 
             if (produit == null) {
                 throw new EntiteIntrouvableException(
-                        "Reference introuvable"
+                        "Référence introuvable"
                 );
             }
 
@@ -103,7 +103,7 @@ public class ProduitServiceImpl implements ProduitService {
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation", e
+                    "Erreur de récupération", e
             );
         }
     }
@@ -112,14 +112,14 @@ public class ProduitServiceImpl implements ProduitService {
     public List<Produit> findByCategorie(int categorieId) {
 
         SecurityUtils.requireLogin();
-        categorieService.findById(categorieId);
+        if (categorieId <= 0) throw new ValidationException("Catégorie invalide");
 
         try {
             return produitDAO.findByCategorie(categorieId);
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recherche par categorie", e
+                    "Erreur de recherche par catégorie", e
             );
         }
     }
@@ -149,7 +149,7 @@ public class ProduitServiceImpl implements ProduitService {
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation des alertes", e
+                    "Erreur de récupération des alertes", e
             );
         }
     }
@@ -171,7 +171,7 @@ public class ProduitServiceImpl implements ProduitService {
 
             if (e.getErrorCode() == 1062) {
                 throw new DuplicateException(
-                        "Cette reference existe deja"
+                        "Cette référence existe déjà"
                 );
             }
 
@@ -194,7 +194,7 @@ public class ProduitServiceImpl implements ProduitService {
 
             if (e.getErrorCode() == 1451) {
                 throw new ValidationException(
-                        "Ce produit possede un historique de stock"
+                        "Ce produit possède un historique de stock"
                 );
             }
 
@@ -216,7 +216,7 @@ public class ProduitServiceImpl implements ProduitService {
                 produit.getReference().isBlank()) {
 
             throw new ValidationException(
-                    "Reference obligatoire"
+                    "Référence obligatoire"
             );
         }
 
@@ -226,7 +226,7 @@ public class ProduitServiceImpl implements ProduitService {
 
         if (produit.getReference().length() > 50) {
             throw new ValidationException(
-                    "Reference trop longue"
+                    "Référence trop longue"
             );
         }
 
@@ -250,7 +250,7 @@ public class ProduitServiceImpl implements ProduitService {
                 produit.getPrix().compareTo(BigDecimal.ZERO) <= 0) {
 
             throw new ValidationException(
-                    "Le prix doit etre positif"
+                    "Le prix doit être positif"
             );
         }
 
@@ -271,7 +271,7 @@ public class ProduitServiceImpl implements ProduitService {
 
         if (produit.getCategorie() == null) {
             throw new ValidationException(
-                    "Categorie obligatoire"
+                    "Catégorie obligatoire"
             );
         }
 

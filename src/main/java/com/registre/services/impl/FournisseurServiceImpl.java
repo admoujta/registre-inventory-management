@@ -18,7 +18,7 @@ public class FournisseurServiceImpl implements FournisseurService {
     @Override
     public void ajouter(Fournisseur fournisseur) {
 
-        SecurityUtils.requireAdmin();
+        SecurityUtils.requireLogin();
         valider(fournisseur);
 
         try {
@@ -63,7 +63,7 @@ public class FournisseurServiceImpl implements FournisseurService {
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Erreur de recuperation", e
+                    "Erreur de récupération", e
             );
         }
     }
@@ -71,7 +71,7 @@ public class FournisseurServiceImpl implements FournisseurService {
     @Override
     public void modifier(Fournisseur fournisseur) {
 
-        SecurityUtils.requireAdmin();
+        SecurityUtils.requireLogin();
         valider(fournisseur);
 
         findById(fournisseur.getId());
@@ -89,7 +89,7 @@ public class FournisseurServiceImpl implements FournisseurService {
     @Override
     public void supprimer(int id) {
 
-        SecurityUtils.requireAdmin();
+        SecurityUtils.requireLogin();
         findById(id);
 
         try {
@@ -99,7 +99,7 @@ public class FournisseurServiceImpl implements FournisseurService {
 
             if (e.getErrorCode() == 1451) {
                 throw new ValidationException(
-                        "Ce fournisseur est associe a des produits"
+                        "Ce fournisseur est associé à des produits"
                 );
             }
 
@@ -141,7 +141,7 @@ public class FournisseurServiceImpl implements FournisseurService {
                     !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
 
                 throw new ValidationException(
-                        "Adresse email invalide"
+                        "Adresse e-mail invalide"
                 );
             }
         }
@@ -155,7 +155,7 @@ public class FournisseurServiceImpl implements FournisseurService {
                     !telephone.matches(".*[0-9].*")) {
 
                 throw new ValidationException(
-                        "Numero de telephone invalide"
+                        "Numéro de téléphone invalide"
                 );
             }
         }

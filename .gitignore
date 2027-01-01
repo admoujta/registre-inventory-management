@@ -1,4 +1,5 @@
 database/db.properties
+database/.demo/
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

@@ -25,7 +25,7 @@ public class AuthServiceImpl implements AuthService {
                 || password == null || password.isBlank()) {
 
             throw new AuthentificationException(
-                    "Email et mot de passe obligatoires"
+                    "E-mail et mot de passe obligatoires"
             );
         }
 
@@ -36,7 +36,7 @@ public class AuthServiceImpl implements AuthService {
 
             if (utilisateur == null) {
                 throw new AuthentificationException(
-                        "Email ou mot de passe incorrect"
+                        "E-mail ou mot de passe incorrect"
                 );
             }
 
@@ -46,19 +46,19 @@ public class AuthServiceImpl implements AuthService {
                     utilisateur.getMotDePasseHash())) {
 
                 throw new AuthentificationException(
-                        "Email ou mot de passe incorrect"
+                        "E-mail ou mot de passe incorrect"
                 );
             }
 
             if (!utilisateur.isActif()) {
                 throw new AuthentificationException(
-                        "Ce compte est desactive"
+                        "Ce compte est désactivé"
                 );
             }
 
             SessionManager.ouvrirSession(utilisateur);
 
-            return utilisateur;
+            return SessionManager.getUtilisateurConnecte();
 
         } catch (SQLException e) {
             throw new RuntimeException(

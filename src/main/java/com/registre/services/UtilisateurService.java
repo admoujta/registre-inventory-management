@@ -5,6 +5,8 @@ import java.util.List;
 
 public interface UtilisateurService {
 
+    void initialiserAdmin(String nom, String email, String password);
+
     void ajouter(Utilisateur utilisateur, String password);
 
     Utilisateur findById(int id);

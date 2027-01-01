@@ -13,11 +13,16 @@ public class FournisseurDAOImpl implements FournisseurDAO {
     @Override
     public void ajouter(Fournisseur fournisseur) throws SQLException {
 
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            ajouter(conn, fournisseur);
+        }
+    }
+
+    // Le propriétaire de la connexion pilote la transaction.
+    public void ajouter(Connection conn, Fournisseur fournisseur) throws SQLException {
         String sql = "INSERT INTO fournisseurs (nom, telephone, email, adresse) VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, fournisseur.getNom());
             ps.setString(2, fournisseur.getTelephone());
